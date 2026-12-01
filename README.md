@@ -12,6 +12,7 @@ Stranica sadrži:
 
 - Naslovnu sekciju s pozivom na dogovor servisa.
 - Pregled šest kategorija usluga s proširivim opisima.
+- Interaktivni automobil s četiri dijela i povezanim upitima za servis.
 - Interaktivni vodič „Što treba vašem autu?” koji priprema opis upita.
 - Cjenik pripremljen za naknadni unos iznosa.
 - Predstavljanje servisa i korake za dogovor dolaska.
@@ -60,7 +61,7 @@ Hrvatski je zadani jezik na osnovnoj adresi, a engleski se otvara na putanji `en
 
 Vidljivi sadržaj nalazi se u dvije HTML datoteke koje treba održavati zajedno. Fotografije, fontovi, `styles.css` i `app.js` zajednički su. Dinamične poruke, uključujući poruke validacije, stanje mobilnog izbornika, potvrdu kopiranja te predložak i predmet e-maila, nalaze se u HR/EN rječniku u `app.js`; jezik se bira prema atributu `lang` dokumenta.
 
-Vrijednosti usluga u atributima `data-service` i `value` ostaju iste na oba jezika: `mechanics`, `diagnostics`, `electrics`, `tyres`, `air-conditioning`, `inspection` i `other`. Prevodi se tekst opcije koji korisnik vidi, a taj se tekst koristi i u pripremljenom e-mailu. Korisnikov vlastiti unos ne prevodi se.
+Vrijednosti usluga u atributima `data-service` i `value` ostaju iste na oba jezika: `mechanics`, `engine`, `brakes`, `diagnostics`, `electrics`, `tyres`, `air-conditioning`, `inspection` i `other`. Prevodi se tekst opcije koji korisnik vidi, a taj se tekst koristi i u pripremljenom e-mailu. Korisnikov vlastiti unos ne prevodi se.
 
 ## Kako funkcionira obrazac
 
@@ -73,6 +74,41 @@ Vrijednosti usluga u atributima `data-service` i `value` ostaju iste na oba jezi
 Ako otvaranje e-mail aplikacije nije postavljeno, korisnik može kopirati tekst u svoj e-mail. Ako automatsko kopiranje nije dostupno, tekst se označava za ručno kopiranje.
 
 Obrazac nema backend, bazu podataka ni povezivanje s kalendarom. Podatke ne sprema u `localStorage` i ne šalje ih poslužitelju stranice. Za izravno slanje s weba potrebno je naknadno povezati servis za slanje e-pošte ili backend.
+
+## Interaktivni automobil
+
+Sekcija `#vas-auto`, između usluga i vodiča, prikazuje ilustrirani automobil s
+četiri gumba: motor, kočnice, gume i klima. Odabir prikazuje kratak opis i
+popis stavki pregleda. Gumb za upit otvara postojeći obrazac s odgovarajućom
+uslugom, uz očuvanje korisnikovih unosa. Motor (`engine`) i kočnice (`brakes`)
+imaju zasebne opcije, pa se razlikuju i u predmetu i sadržaju e-maila.
+
+Odabrana usluga prilagođava naslov, uvod, uputu uz opis te dva neobavezna
+polja: razlog dolaska i dodatni podatak. Za motor to je kilometraža, za gume
+dimenzija, a za kočnice i klimu okolnosti u kojima se poteškoća javlja. Isto
+prilagođavanje radi pri ručnoj promjeni usluge. Tekstovi su u
+`translations.hr.serviceForms` i `translations.en.serviceForms` u `app.js`.
+
+Kontakt, vozilo i vlastiti opis ostaju sačuvani. Dodatni odgovori pamte se
+zasebno po usluzi samo u memoriji otvorene stranice. U nacrt ulaze isključivo
+odgovori trenutačne usluge. Povratak iz nacrta čuva odabire; reset ih briše.
+Novi sažetak iz vodiča uklanja ranije dodatne odgovore za tu uslugu.
+
+Tekstovi i oznake nalaze se u `index.html` i `en/index.html`, a ponašanje u
+`app.js`. Zajednički vizual `assets/car-explorer-x5.png` generirani je render
+srebrnog SUV-a nalik BMW-u X5, s prozirnom pozadinom. Manja inačica
+`assets/car-explorer-x5-small.png` učitava se preko `srcset` na manjim prikazima.
+Izrađen je ugrađenim alatom `image_gen`; izvorni prompt nalazi se u
+`assets/car-explorer-x5.prompt.txt`. Vizual nije fotografija vozila servisa ni
+tehnička shema određenog modela.
+
+Prikaz je prilagođen manjim ekranima; oznake se mogu odabrati i tipkovnicom.
+Sekcija se prikazuje nakon učitavanja JavaScripta. Pri zamjeni vizuala treba
+uskladiti postotne položaje oznaka u obje HTML datoteke.
+
+Za provjeru odaberite sva četiri dijela na oba jezika, otvorite pripadajući
+upit i provjerite odabranu uslugu. Provjerite prikaz na mobitelu i prolaz
+gumbima tipkovnicom.
 
 ## Vodič „Što treba vašem autu?”
 
@@ -146,15 +182,17 @@ Primijenjene dizajnerske smjernice: [Anthropic frontend-design](https://github.c
 
 Uz pokrenut lokalni poslužitelj otvorite [qa-preview.html](http://127.0.0.1:8000/qa-preview.html). Izbornik **„Jezik pregleda”** otvara hrvatsku ili englesku stranicu. Alat provjerava horizontalno prelijevanje na širinama **320, 375, 390, 768, 1000, 1024, 1440 i 1920 px**, oznaku jezika dokumenta te učitavanje fontova i slika. Gumbi sa širinama služe za ručni pregled.
 
-Gumb **„Provjeri oba jezika, obrasce i vodič”** redom provjerava obje verzije i zadržava rezultate odvojeno za HR i EN. **„Provjeri trenutačni obrazac i vodič”** provjerava samo trenutačno otvoreni jezik. Provjera obrasca koristi izmišljene podatke i obuhvaća:
+Gumb **„Provjeri oba jezika, obrasce, vodič i automobil”** redom provjerava obje verzije i zadržava rezultate odvojeno za HR i EN. **„Provjeri trenutačni obrazac, vodič i automobil”** provjerava samo trenutačno otvoreni jezik. Provjera obrasca koristi izmišljene podatke i obuhvaća:
 
-- Odabir svih sedam usluga preko gumba na stranici.
+- Odabir svih devet opcija usluga preko gumba na stranici.
 - Obavezna polja i neispravnu e-mail adresu, uz poruke na odabranom jeziku.
 - Prevedeni predmet, predložak i naziv odabrane usluge u nacrtu.
 - Uklanjanje rubnih razmaka i očuvanje izvornog korisničkog teksta, hrvatskih znakova i prijeloma redaka.
 - Uređivanje nacrta i odbijanje poruke koja sadrži samo razmake.
 
 Provjera vodiča obuhvaća sve četiri situacije i sve ponuđene odgovore, obavezan odabir odgovora, povratak i fokus tipkovnice, prijevode i odabranu uslugu, očuvanje vlastitog unosa, uklanjanje starih pogrešaka, ponovljene prijenose i promjenu situacije. Provjerava obje odluke kada je prethodni sažetak ručno izmijenjen, ponovno otvaranje obrasca nakon nacrta, zaštitu od predugačkog opisa te drugi korak vodiča na širinama **320, 390, 768 i 1440 px**. Nakon provjere brišu se testni unosi iz obrasca.
+
+Provjera automobila obuhvaća četiri prilagođena obrasca, odvojene upite za motor i kočnice, prijenos dodatnih odgovora u nacrt, očuvanje korisnikovih unosa i odgovora pri povratku, promjenu usluge, neobavezna polja, reset te prijelaz iz vodiča. Obrasci se provjeravaju na širinama **320, 390, 768 i 1440 px**.
 
 Alat ne otvara e-mail aplikaciju, ne šalje e-poštu i ne kopira tekst u međuspremnik. Ručno na oba jezika provjerite mobilni izbornik, čitljivost cjenika, Google kartu, poveznice, prebacivanje jezika iz pojedine sekcije, prolaz vodičem samo tipkovnicom, poruku nakon kopiranja i zatvaranje dijaloga tipkom `Escape`. Razvojni pregled ne zamjenjuje provjeru na stvarnom telefonu. Nakon budućih izmjena provjere treba ponoviti.
 

@@ -85,6 +85,46 @@
           },
         },
       },
+      serviceForms: {
+        choose: "Odaberite razlog",
+        reason: "Razlog dolaska",
+        engine: {
+          title: "Upit za motor i održavanje.",
+          intro: "Recite nam što želite provjeriti na motoru ili koji servis trebate. Detalji ispod pomoći će nam pripremiti odgovor.",
+          reasons: ["Zamjena ulja i filtara", "Redovno održavanje", "Poteškoća u radu motora", "Pregled / trebam savjet"],
+          detailLabel: "Kilometraža vozila",
+          detailPlaceholder: "Npr. 125 000 km",
+          messageLabel: "Što trebamo znati o motoru?",
+          messagePlaceholder: "Opišite potrebni servis ili promjenu u radu motora. Ako znate, navedite kada je obavljen zadnji servis…",
+        },
+        brakes: {
+          title: "Upit za kočnice.",
+          intro: "Opišite što primjećujete pri kočenju ili kakav pregled želite. Ne morate znati koji dio treba zamijeniti.",
+          reasons: ["Pregled kočnica", "Zvuk pri kočenju", "Vibracije pri kočenju", "Zamjena diskova ili pločica", "Nisam siguran / trebam savjet"],
+          detailLabel: "Kada to primjećujete?",
+          detailPlaceholder: "Npr. pri laganom kočenju",
+          messageLabel: "Što primjećujete kod kočnica?",
+          messagePlaceholder: "Opišite zvuk, vibraciju ili drugi razlog dolaska. Kada je počelo i javlja li se stalno ili povremeno?",
+        },
+        tyres: {
+          title: "Upit za gume.",
+          intro: "Odaberite što trebate za gume i kotače. Dimenziju guma navedite ako je znate.",
+          reasons: ["Sezonska zamjena guma", "Nove gume", "Balansiranje kotača", "Pregled ili popravak gume", "Nisam siguran / trebam savjet"],
+          detailLabel: "Dimenzija guma",
+          detailPlaceholder: "Npr. 225/45 R17",
+          messageLabel: "Što želite dogovoriti za gume?",
+          messagePlaceholder: "Navedite koliko guma treba zamijeniti, imate li svoje gume ili opišite poteškoću koju primjećujete…",
+        },
+        "air-conditioning": {
+          title: "Upit za klimu.",
+          intro: "Recite nam kako klima radi i što biste željeli provjeriti. Odaberite razlog koji najbolje opisuje vaš upit.",
+          reasons: ["Klima slabo hladi", "Neugodan miris", "Pregled ili punjenje klime", "Čišćenje i dezinfekcija", "Nisam siguran / trebam savjet"],
+          detailLabel: "Kada se javlja poteškoća?",
+          detailPlaceholder: "Npr. povremeno ili pri uključivanju",
+          messageLabel: "Što primjećujete kod klime?",
+          messagePlaceholder: "Opišite hlađenje, miris ili drugi razlog dolaska. Ako znate, navedite kada je klima zadnji put servisirana…",
+        },
+      },
       inquiry: {
         greeting: "Poštovani,",
         service: "zanima me usluga",
@@ -190,6 +230,46 @@
           },
         },
       },
+      serviceForms: {
+        choose: "Choose a reason",
+        reason: "Reason for your visit",
+        engine: {
+          title: "Engine & maintenance enquiry.",
+          intro: "Tell us what you’d like checked or which service you need. The details below help us prepare a useful reply.",
+          reasons: ["Oil and filter change", "Routine maintenance", "Engine running problem", "Inspection / advice"],
+          detailLabel: "Vehicle mileage",
+          detailPlaceholder: "E.g. 125,000 km or 80,000 miles",
+          messageLabel: "What should we know about the engine?",
+          messagePlaceholder: "Describe the service you need or the change in how the engine runs. If you know, tell us when it was last serviced…",
+        },
+        brakes: {
+          title: "Brake enquiry.",
+          intro: "Describe what you notice when braking or the check you’d like. You don’t need to know which part needs replacing.",
+          reasons: ["Brake inspection", "Noise when braking", "Vibration when braking", "Disc or pad replacement", "Not sure / need advice"],
+          detailLabel: "When do you notice it?",
+          detailPlaceholder: "E.g. when braking gently",
+          messageLabel: "What have you noticed about the brakes?",
+          messagePlaceholder: "Describe the noise, vibration or other reason for your visit. When did it start, and is it constant or occasional?",
+        },
+        tyres: {
+          title: "Tyre enquiry.",
+          intro: "Choose what you need for your tyres and wheels. Add the tyre size if you know it.",
+          reasons: ["Seasonal tyre change", "New tyres", "Wheel balancing", "Tyre inspection or repair", "Not sure / need advice"],
+          detailLabel: "Tyre size",
+          detailPlaceholder: "E.g. 225/45 R17",
+          messageLabel: "What would you like to arrange for your tyres?",
+          messagePlaceholder: "Tell us how many tyres need changing, whether you have your own tyres, or describe the problem you’ve noticed…",
+        },
+        "air-conditioning": {
+          title: "Air conditioning enquiry.",
+          intro: "Tell us how the air conditioning is working and what you’d like checked. Choose the reason that best fits your enquiry.",
+          reasons: ["Poor cooling", "Unusual smell", "Inspection or recharge", "Cleaning and disinfection", "Not sure / need advice"],
+          detailLabel: "When does the problem occur?",
+          detailPlaceholder: "E.g. occasionally or at start-up",
+          messageLabel: "What have you noticed about the air conditioning?",
+          messagePlaceholder: "Describe the cooling, smell or other reason for your visit. If you know, tell us when it was last serviced…",
+        },
+      },
       inquiry: {
         greeting: "Hello,",
         service: "I would like to enquire about",
@@ -280,7 +360,65 @@
 
   const field = (name) => bookingForm?.elements.namedItem(name);
 
+  const serviceDetails = document.querySelector("#service-details");
+  const bookingTitle = document.querySelector("#booking-title");
+  const bookingDescription = document.querySelector("#booking-description");
+  const messagePrompt = document.querySelector("#message-prompt");
+  const detailLabel = document.querySelector("#service-detail-label");
+  const defaultFormCopy = {
+    title: bookingTitle?.textContent,
+    description: bookingDescription?.textContent,
+    message: messagePrompt?.textContent,
+    placeholder: field("message")?.placeholder,
+  };
+  const serviceDrafts = new Map();
+  let activeService = "";
+
+  function updateServiceForm(
+    service = field("service")?.value || "",
+    remember = true,
+  ) {
+    if (!serviceDetails || (service === activeService && remember)) return;
+    const reason = field("service-reason");
+    const detail = field("service-detail");
+    if (remember && !serviceDetails.disabled) {
+      serviceDrafts.set(activeService, {
+        reason: reason.value,
+        detail: detail.value,
+      });
+    }
+    activeService = service;
+    const config = messages.serviceForms[service];
+    bookingTitle.textContent = config?.title || defaultFormCopy.title;
+    bookingDescription.textContent = config?.intro || defaultFormCopy.description;
+    messagePrompt.textContent = config?.messageLabel || defaultFormCopy.message;
+    field("message").placeholder =
+      config?.messagePlaceholder || defaultFormCopy.placeholder;
+    serviceDetails.hidden = !config;
+    serviceDetails.disabled = !config;
+    reason.replaceChildren();
+    detail.value = "";
+    detail.placeholder = config?.detailPlaceholder || "";
+    if (config) {
+      detailLabel.textContent = config.detailLabel;
+      reason.add(new Option(messages.serviceForms.choose, ""));
+      config.reasons.forEach((text, index) => {
+        reason.add(new Option(text, String(index)));
+      });
+      const saved = serviceDrafts.get(service);
+      reason.value = saved?.reason || "";
+      detail.value = saved?.detail || "";
+    }
+  }
+
+  field("service")?.addEventListener("change", () => updateServiceForm());
+  bookingForm?.addEventListener("reset", () => {
+    serviceDrafts.clear();
+    updateServiceForm("", false);
+  });
+
   function showInquiryForm(focusField = false) {
+    updateServiceForm();
     if (bookingForm) bookingForm.hidden = false;
     if (bookingResult) bookingResult.hidden = true;
     if (copyStatus) copyStatus.textContent = "";
@@ -292,6 +430,25 @@
     closeMenu();
     dialog.showModal();
     document.body.classList.add("dialog-open");
+  }
+
+  // Use native buttons so the car can also be explored with Tab and Enter.
+  const carExplorer = document.querySelector("#vas-auto");
+  if (carExplorer) {
+    const hotspots = carExplorer.querySelectorAll("[data-car-part]");
+    const panels = carExplorer.querySelectorAll("[data-car-panel]");
+    carExplorer.addEventListener("click", (event) => {
+      const hotspot = event.target.closest("[data-car-part]");
+      if (!hotspot || !carExplorer.contains(hotspot)) return;
+      const part = hotspot.dataset.carPart;
+      hotspots.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button === hotspot));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.carPanel !== part;
+      });
+    });
+    carExplorer.hidden = false;
   }
 
   const guide = document.querySelector("#vodic");
@@ -438,6 +595,12 @@
       if (!previousDescriptionEdited || reuseChoice === "replace") {
         lastGuideDescription = description;
       }
+      // The guide supplies a new description; don't mix in earlier service answers.
+      serviceDrafts.delete(activeSituation.service);
+      if (activeService === activeSituation.service) {
+        field("service-reason").value = "";
+        field("service-detail").value = "";
+      }
       showInquiryForm();
       openDialog(bookingDialog);
     });
@@ -530,6 +693,7 @@
 
   bookingForm?.addEventListener("submit", (event) => {
     event.preventDefault();
+    updateServiceForm();
 
     Object.keys(messages.required).forEach((name) => {
       const input = field(name);
@@ -548,11 +712,23 @@
       .replace(/\s+/g, " ");
     const vehicle = value("vehicle");
     const inquiry = messages.inquiry;
+    const serviceConfig = messages.serviceForms[field("service").value];
+    const serviceLines = [];
+    if (serviceConfig && !serviceDetails.disabled) {
+      if (value("service-reason")) {
+        const reason = field("service-reason").selectedOptions[0].textContent;
+        serviceLines.push(`${messages.serviceForms.reason}: ${reason}`);
+      }
+      if (value("service-detail")) {
+        serviceLines.push(`${serviceConfig.detailLabel}: ${value("service-detail")}`);
+      }
+    }
     preparedInquiry = [
       inquiry.greeting,
       "",
       `${inquiry.service}: ${service}.`,
       ...(vehicle ? [`${inquiry.vehicle}: ${vehicle}`] : []),
+      ...serviceLines,
       "",
       value("message"),
       "",

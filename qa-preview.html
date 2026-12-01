@@ -51,8 +51,8 @@
       <option value="hr">HR — Hrvatski</option>
       <option value="en">EN — English</option>
     </select>
-    <button id="check-all">Provjeri oba jezika, obrasce i vodič</button>
-    <button id="check-form">Provjeri trenutačni obrazac i vodič</button>
+    <button id="check-all">Provjeri oba jezika, obrasce, vodič i automobil</button>
+    <button id="check-form">Provjeri trenutačni obrazac, vodič i automobil</button>
     <button data-width="320">320 px</button>
     <button data-width="390">390 px</button>
     <button data-width="768">768 px</button>
@@ -348,6 +348,109 @@
         form.reset();
         [...form.elements].forEach((el) => el.setCustomValidity?.(""));
         dialog.close();
+        preview.contentWindow.scrollTo(0, 0);
+      }
+    }
+
+    async function checkCarForm(lang, doc) {
+      status.textContent = "Provjera upita s automobila: " + labels[lang];
+      const form = doc.querySelector("#booking-form");
+      const dialog = doc.querySelector("#booking-dialog");
+      const details = doc.querySelector("#service-details");
+      const field = (name) => form.elements.namedItem(name);
+      const originalWidth = preview.style.width;
+      const userMessage = "Moj opis ostaje isti: čćžšđ & test.\nDrugi redak.";
+      const cases = [
+        ["engine", "engine", lang === "hr" ? "motor" : "engine", "125 000 km"],
+        ["brakes", "brakes", lang === "hr" ? "kočnice" : "brake", "Povremeno pri kočenju"],
+        ["tyres", "tyres", lang === "hr" ? "gume" : "tyre", "225/45 R17"],
+        ["climate", "air-conditioning", lang === "hr" ? "klimu" : "air conditioning", "Pri uključivanju klime"],
+      ];
+      const changeService = (value) => {
+        field("service").value = value;
+        field("service").dispatchEvent(new preview.contentWindow.Event("change", { bubbles: true }));
+      };
+      const body = () => new URLSearchParams(doc.querySelector("#email-draft").getAttribute("href").split("?")[1]).get("body");
+      const openPart = (part) => {
+        doc.querySelector(`[data-car-part="${part}"]`).click();
+        doc.querySelector(`[data-car-panel="${part}"] [data-booking]`).click();
+      };
+      try {
+        form.reset();
+        [...form.elements].forEach((el) => el.setCustomValidity?.(""));
+        field("name").value = "Test Korisnik";
+        field("email").value = "test@example.com";
+        field("vehicle").value = "Test vozilo";
+        field("message").value = userMessage;
+        for (const [part, service, heading, detail] of cases) {
+          openPart(part);
+          record(lang, dialog.open && field("service").value === service &&
+            doc.querySelector("#booking-title").textContent.toLowerCase().includes(heading) &&
+            !details.hidden && !details.disabled,
+            `automobil ${part}: prilagođen naslov, usluga i dodatna polja`);
+          record(lang, field("name").value === "Test Korisnik" &&
+            field("vehicle").value === "Test vozilo" && field("message").value === userMessage,
+            `automobil ${part}: očuvani kontakt, vozilo i vlastiti opis`);
+          record(lang, !field("service-reason").value && !field("service-detail").value,
+            `automobil ${part}: detalji druge usluge nisu preneseni`);
+          field("service-reason").value = "0";
+          field("service-detail").value = detail;
+          const reason = field("service-reason").selectedOptions[0].textContent;
+          const serviceLabel = field("service").selectedOptions[0].textContent;
+          form.requestSubmit();
+          record(lang, form.hidden && body().includes(reason) && body().includes(detail) &&
+            body().includes(serviceLabel) && decodeURIComponent(doc.querySelector("#email-draft").href).includes(serviceLabel) &&
+            body().includes(userMessage) && body() === doc.querySelector("#inquiry-preview").value,
+            `automobil ${part}: razlog i dodatni podatak u e-mail nacrtu`);
+          doc.querySelector("#edit-inquiry").click();
+          record(lang, !form.hidden && field("service-reason").value === "0" &&
+            field("service-detail").value === detail,
+            `automobil ${part}: uređivanje nacrta čuva odabire`);
+          for (const width of [320, 390, 768, 1440]) {
+            preview.style.width = width + "px";
+            await frameReady();
+            record(lang, dialog.scrollWidth <= dialog.clientWidth + 1,
+              `automobil ${part}: obrazac bez prelijevanja na ${width}px`);
+          }
+          dialog.close();
+        }
+        openPart("engine");
+        record(lang, field("service-detail").value === "125 000 km" && field("service-reason").value === "0",
+          "povratak na motor vraća njegove detalje");
+        changeService("brakes");
+        record(lang, field("service-detail").value === "Povremeno pri kočenju" &&
+          doc.querySelector("#booking-title").textContent.toLowerCase().includes(cases[1][2]),
+          "ručna promjena usluge prilagođava obrazac i vraća njezine detalje");
+        changeService("diagnostics");
+        form.requestSubmit();
+        record(lang, details.hidden && details.disabled && !body().includes("Povremeno pri kočenju") &&
+          !body().includes("125 000 km") && body().includes(userMessage),
+          "opća usluga isključuje stare detalje iz e-maila");
+        openPart("tyres");
+        field("service-reason").value = "";
+        field("service-detail").value = "";
+        form.requestSubmit();
+        record(lang, form.hidden && body().includes(userMessage) && !body().includes("225/45 R17"),
+          "dodatni detalji su neobavezni i uklonjeni odgovori nisu u nacrtu");
+        dialog.close();
+        doc.querySelector('[data-guide-situation="climate"]').click();
+        const answer = doc.querySelector('input[name="guide-answer"]');
+        answer.checked = true;
+        answer.dispatchEvent(new preview.contentWindow.Event("change", { bubbles: true }));
+        doc.querySelector("#guide-form").requestSubmit();
+        record(lang, dialog.open && field("service").value === "air-conditioning" &&
+          !field("service-reason").value && !field("service-detail").value && field("message").value.includes(userMessage),
+          "novi upit iz vodiča ne preuzima ranije detalje klime");
+        form.reset();
+        openPart("engine");
+        record(lang, !field("service-reason").value && !field("service-detail").value &&
+          !field("name").value && !field("message").value,
+          "reset briše i privremene detalje po uslugama");
+      } finally {
+        form.reset();
+        [...form.elements].forEach((el) => el.setCustomValidity?.(""));
+        dialog.close();
+        preview.style.width = originalWidth;
         preview.contentWindow.scrollTo(0, 0);
       }
     }
@@ -674,6 +777,7 @@
           await checkResponsive(lang, doc);
           checkForm(lang, doc);
           await checkGuide(lang, doc);
+          await checkCarForm(lang, doc);
         }
       }),
     );
@@ -681,6 +785,7 @@
       runChecks(async () => {
         checkForm(language.value, preview.contentDocument);
         await checkGuide(language.value, preview.contentDocument);
+        await checkCarForm(language.value, preview.contentDocument);
       }),
     );
     document.querySelectorAll("[data-width]").forEach((button) => {

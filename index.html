@@ -477,6 +477,117 @@
         </div>
       </section>
 
+      <section class="section car-explorer-section" id="vas-auto" aria-labelledby="car-explorer-title" hidden>
+        <div class="container">
+          <div class="section-heading car-explorer-heading">
+            <div>
+              <p class="section-kicker">Mali klik. Bolje upoznajte svoj auto.</p>
+              <h2 id="car-explorer-title">Što se krije ispod lima?</h2>
+            </div>
+            <p>Odaberite označeni dio automobila i saznajte kako vam možemo pomoći.</p>
+          </div>
+          <div class="car-explorer-grid">
+            <div class="car-visual">
+              <p class="car-visual-label"><span class="car-visual-dot" aria-hidden="true"></span>Vaš auto, izbliza<span aria-hidden="true">ŠARE / 04</span></p>
+              <div class="car-stage" role="group" aria-label="Odaberite dio automobila">
+                <img class="car-illustration" src="assets/car-explorer-x5.png"
+                  srcset="assets/car-explorer-x5-small.png 900w, assets/car-explorer-x5.png 1731w"
+                  sizes="(max-width: 699px) calc(100vw - 46px), (max-width: 999px) 48vw, 60vw"
+                  width="1731" height="909" alt="" loading="lazy" decoding="async" />
+                <button class="car-hotspot car-hotspot--engine" type="button"
+                  style="--x: 86%; --y: 40%" data-car-part="engine"
+                  aria-pressed="true" aria-controls="car-panel-engine">
+                  <span class="car-hotspot-number" aria-hidden="true">01</span>
+                  <span class="car-hotspot-label">Motor</span>
+                </button>
+                <button class="car-hotspot car-hotspot--brakes" type="button"
+                  style="--x: 60.4%; --y: 73%" data-car-part="brakes"
+                  aria-pressed="false" aria-controls="car-panel-brakes">
+                  <span class="car-hotspot-number" aria-hidden="true">02</span>
+                  <span class="car-hotspot-label">Kočnice</span>
+                </button>
+                <button class="car-hotspot car-hotspot--tyres" type="button"
+                  style="--x: 12.2%; --y: 69.5%" data-car-part="tyres"
+                  aria-pressed="false" aria-controls="car-panel-tyres">
+                  <span class="car-hotspot-number" aria-hidden="true">03</span>
+                  <span class="car-hotspot-label">Gume</span>
+                </button>
+                <button class="car-hotspot car-hotspot--climate" type="button"
+                  style="--x: 54%; --y: 35%" data-car-part="climate"
+                  aria-pressed="false" aria-controls="car-panel-climate">
+                  <span class="car-hotspot-number" aria-hidden="true">04</span>
+                  <span class="car-hotspot-label">Klima</span>
+                </button>
+              </div>
+              <p class="car-visual-hint"><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>Dodirnite oznaku za više detalja</p>
+            </div>
+            <div class="car-details" aria-live="polite" aria-atomic="true">
+              <div id="car-panel-engine" class="car-part-panel" data-car-panel="engine">
+                <p class="car-part-index"><span aria-hidden="true">01 /</span> Motor</p>
+                <h3>Motor i održavanje</h3>
+                <p class="car-part-description">Ulje, filtri i redovno održavanje važni su za rad motora. Zajedno ćemo provjeriti što je potrebno vašem vozilu.</p>
+                <p class="car-checks-label">Što pregledavamo</p>
+                <ul class="car-checks">
+                    <li>Motorno ulje i filtri</li>
+                    <li>Vidljiva propuštanja</li>
+                    <li>Potrebe redovnog održavanja</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="engine">
+                  Upit za motor
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+              <div id="car-panel-brakes" class="car-part-panel" data-car-panel="brakes" hidden>
+                <p class="car-part-index"><span aria-hidden="true">02 /</span> Kočnice</p>
+                <h3>Kočnice pod povećalom</h3>
+                <p class="car-part-description">Diskovi i pločice rade zajedno pri svakom kočenju. Pregledom provjeravamo njihovo stanje i potrebu za održavanjem.</p>
+                <p class="car-checks-label">Što pregledavamo</p>
+                <ul class="car-checks">
+                    <li>Stanje diskova i pločica</li>
+                    <li>Kočioni sustav</li>
+                    <li>Potreba za zamjenom dijelova</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="brakes">
+                  Upit za kočnice
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+              <div id="car-panel-tyres" class="car-part-panel" data-car-panel="tyres" hidden>
+                <p class="car-part-index"><span aria-hidden="true">03 /</span> Gume</p>
+                <h3>Dobar kontakt s cestom</h3>
+                <p class="car-part-description">Gume su dodir vašeg auta s cestom. Pomažemo s pregledom, zamjenom i balansiranjem kotača.</p>
+                <p class="car-checks-label">Što pregledavamo</p>
+                <ul class="car-checks">
+                    <li>Stanje i istrošenost guma</li>
+                    <li>Tlak u gumama</li>
+                    <li>Zamjena i balansiranje</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="tyres">
+                  Upit za gume
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+              <div id="car-panel-climate" class="car-part-panel" data-car-panel="climate" hidden>
+                <p class="car-part-index"><span aria-hidden="true">04 /</span> Klima</p>
+                <h3>Ugodnije u svakoj vožnji</h3>
+                <p class="car-part-description">Kad klima slabije hladi ili se pojavi neugodan miris, opišite nam što primjećujete i dogovorit ćemo pregled.</p>
+                <p class="car-checks-label">Što pregledavamo</p>
+                <ul class="car-checks">
+                    <li>Rad klimatizacijskog sustava</li>
+                    <li>Potreba za punjenjem</li>
+                    <li>Čišćenje i dezinfekcija</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="air-conditioning">
+                  Upit za klimu
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="car-explorer-note">Ilustrativni prikaz. Opseg pregleda dogovaramo prema vašem vozilu.</p>
+        </div>
+      </section>
+
       <section
         class="section guide-section"
         id="vodic"
@@ -1000,7 +1111,7 @@
       <div class="dialog-intro">
         <p class="section-kicker">Auto servis Šare</p>
         <h2 id="booking-title">Krenimo od vašeg auta.</h2>
-        <p>
+        <p id="booking-description">
           Opišite što vam treba. Pripremit ćemo e-mail koji možete pregledati i
           poslati servisu.
         </p>
@@ -1055,6 +1166,8 @@
             ><select id="service" name="service" required>
               <option value="">Odaberite uslugu</option>
               <option value="mechanics">Redovni servis i mehanika</option>
+              <option value="engine">Motor i održavanje</option>
+              <option value="brakes">Kočnice</option>
               <option value="diagnostics">Dijagnostika vozila</option>
               <option value="electrics">Autoelektrika i elektronika</option>
               <option value="tyres">Gume i vulkanizacija</option>
@@ -1063,9 +1176,22 @@
               <option value="other">Ostalo / nisam siguran</option>
             </select>
           </div>
+          <fieldset id="service-details" class="service-details field-full" hidden disabled>
+            <legend>Detalji usluge (neobavezno)</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="service-reason">Razlog dolaska</label>
+                <select id="service-reason" name="service-reason"></select>
+              </div>
+              <div class="field">
+                <label id="service-detail-label" for="service-detail">Dodatni podatak</label>
+                <input id="service-detail" name="service-detail" type="text" maxlength="120" autocomplete="off" />
+              </div>
+            </div>
+          </fieldset>
           <div class="field field-full">
             <label for="message"
-              >Kako možemo pomoći? <span aria-hidden="true">*</span></label
+              ><span id="message-prompt">Kako možemo pomoći?</span> <span aria-hidden="true">*</span></label
             ><textarea
               id="message"
               name="message"

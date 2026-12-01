@@ -468,6 +468,117 @@
         </div>
       </section>
 
+      <section class="section car-explorer-section" id="vas-auto" aria-labelledby="car-explorer-title" hidden>
+        <div class="container">
+          <div class="section-heading car-explorer-heading">
+            <div>
+              <p class="section-kicker">A little click. Know your car better.</p>
+              <h2 id="car-explorer-title">What’s beneath the bodywork?</h2>
+            </div>
+            <p>Select a marked part of the car to discover how we can help.</p>
+          </div>
+          <div class="car-explorer-grid">
+            <div class="car-visual">
+              <p class="car-visual-label"><span class="car-visual-dot" aria-hidden="true"></span>Your car, up close<span aria-hidden="true">ŠARE / 04</span></p>
+              <div class="car-stage" role="group" aria-label="Choose a part of the car">
+                <img class="car-illustration" src="../assets/car-explorer-x5.png"
+                  srcset="../assets/car-explorer-x5-small.png 900w, ../assets/car-explorer-x5.png 1731w"
+                  sizes="(max-width: 699px) calc(100vw - 46px), (max-width: 999px) 48vw, 60vw"
+                  width="1731" height="909" alt="" loading="lazy" decoding="async" />
+                <button class="car-hotspot car-hotspot--engine" type="button"
+                  style="--x: 86%; --y: 40%" data-car-part="engine"
+                  aria-pressed="true" aria-controls="car-panel-engine">
+                  <span class="car-hotspot-number" aria-hidden="true">01</span>
+                  <span class="car-hotspot-label">Engine</span>
+                </button>
+                <button class="car-hotspot car-hotspot--brakes" type="button"
+                  style="--x: 60.4%; --y: 73%" data-car-part="brakes"
+                  aria-pressed="false" aria-controls="car-panel-brakes">
+                  <span class="car-hotspot-number" aria-hidden="true">02</span>
+                  <span class="car-hotspot-label">Brakes</span>
+                </button>
+                <button class="car-hotspot car-hotspot--tyres" type="button"
+                  style="--x: 12.2%; --y: 69.5%" data-car-part="tyres"
+                  aria-pressed="false" aria-controls="car-panel-tyres">
+                  <span class="car-hotspot-number" aria-hidden="true">03</span>
+                  <span class="car-hotspot-label">Tyres</span>
+                </button>
+                <button class="car-hotspot car-hotspot--climate" type="button"
+                  style="--x: 54%; --y: 35%" data-car-part="climate"
+                  aria-pressed="false" aria-controls="car-panel-climate">
+                  <span class="car-hotspot-number" aria-hidden="true">04</span>
+                  <span class="car-hotspot-label">Air con</span>
+                </button>
+              </div>
+              <p class="car-visual-hint"><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>Tap a marker to explore</p>
+            </div>
+            <div class="car-details" aria-live="polite" aria-atomic="true">
+              <div id="car-panel-engine" class="car-part-panel" data-car-panel="engine">
+                <p class="car-part-index"><span aria-hidden="true">01 /</span> Engine</p>
+                <h3>Engine & maintenance</h3>
+                <p class="car-part-description">Oil, filters and regular maintenance help keep your engine running well. We’ll help you work out what your car needs.</p>
+                <p class="car-checks-label">What we look at</p>
+                <ul class="car-checks">
+                    <li>Engine oil and filters</li>
+                    <li>Visible leaks</li>
+                    <li>Routine maintenance needs</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="engine">
+                  Ask about the engine
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+              <div id="car-panel-brakes" class="car-part-panel" data-car-panel="brakes" hidden>
+                <p class="car-part-index"><span aria-hidden="true">02 /</span> Brakes</p>
+                <h3>A closer look at your brakes</h3>
+                <p class="car-part-description">Discs and pads work together every time you brake. An inspection helps us assess their condition and maintenance needs.</p>
+                <p class="car-checks-label">What we look at</p>
+                <ul class="car-checks">
+                    <li>Disc and pad condition</li>
+                    <li>Braking system</li>
+                    <li>Parts that may need replacing</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="brakes">
+                  Ask about brakes
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+              <div id="car-panel-tyres" class="car-part-panel" data-car-panel="tyres" hidden>
+                <p class="car-part-index"><span aria-hidden="true">03 /</span> Tyres</p>
+                <h3>Your connection to the road</h3>
+                <p class="car-part-description">Tyres keep your car in contact with the road. We can help with inspections, tyre changes and wheel balancing.</p>
+                <p class="car-checks-label">What we look at</p>
+                <ul class="car-checks">
+                    <li>Tyre condition and wear</li>
+                    <li>Tyre pressure</li>
+                    <li>Tyre changes and balancing</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="tyres">
+                  Ask about tyres
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+              <div id="car-panel-climate" class="car-part-panel" data-car-panel="climate" hidden>
+                <p class="car-part-index"><span aria-hidden="true">04 /</span> Air con</p>
+                <h3>A more comfortable drive</h3>
+                <p class="car-part-description">If the air conditioning isn’t cooling well or you notice an unusual smell, tell us what’s happening and we’ll arrange an inspection.</p>
+                <p class="car-checks-label">What we look at</p>
+                <ul class="car-checks">
+                    <li>Air conditioning operation</li>
+                    <li>Whether a recharge is needed</li>
+                    <li>Cleaning and disinfection</li>
+                </ul>
+                <button class="button button-yellow car-enquiry" type="button" data-booking data-service="air-conditioning">
+                  Ask about air con
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="car-explorer-note">Illustrative view. We agree the scope of the inspection for your vehicle.</p>
+        </div>
+      </section>
+
       <section
         class="section guide-section"
         id="vodic"
@@ -1002,7 +1113,7 @@
       <div class="dialog-intro">
         <p class="section-kicker">Auto servis Šare</p>
         <h2 id="booking-title">Let’s start with your car.</h2>
-        <p>
+        <p id="booking-description">
           Tell us what you need. We’ll prepare an email for you to review and
           send to the garage.
         </p>
@@ -1057,6 +1168,8 @@
             ><select id="service" name="service" required>
               <option value="">Select a service</option>
               <option value="mechanics">Routine servicing and repairs</option>
+              <option value="engine">Engine and maintenance</option>
+              <option value="brakes">Brakes</option>
               <option value="diagnostics">Vehicle diagnostics</option>
               <option value="electrics">
                 Vehicle electrics and electronics
@@ -1069,9 +1182,22 @@
               <option value="other">Other / not sure</option>
             </select>
           </div>
+          <fieldset id="service-details" class="service-details field-full" hidden disabled>
+            <legend>Service details (optional)</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="service-reason">Reason for your visit</label>
+                <select id="service-reason" name="service-reason"></select>
+              </div>
+              <div class="field">
+                <label id="service-detail-label" for="service-detail">Additional detail</label>
+                <input id="service-detail" name="service-detail" type="text" maxlength="120" autocomplete="off" />
+              </div>
+            </div>
+          </fieldset>
           <div class="field field-full">
             <label for="message"
-              >How can we help? <span aria-hidden="true">*</span></label
+              ><span id="message-prompt">How can we help?</span> <span aria-hidden="true">*</span></label
             ><textarea
               id="message"
               name="message"
