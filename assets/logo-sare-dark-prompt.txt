@@ -1,0 +1,5 @@
+Built-in image_gen tool, edit of assets/logo-sare.jpg. No CLI used.
+Final asset: assets/logo-sare-dark.png
+Background: opaque black, visually blended with dark site surfaces using CSS screen.
+
+Create a faithful dark-mode color conversion of the supplied ŠARE AUTO SERVIS logo. Preserve the exact layout, shapes and original proportions. Replace the pure white background and ALL white negative spaces with pure solid BLACK #000000, including ALL holes inside letters and the thin horizontal stripe through the word ŠARE. Replace all black logo lettering with clean solid white #FFFFFF. Keep the yellow car contour unchanged. The result must be clean white lettering and yellow car silhouette on a pure black background. No transparency requested. No mockup. No texture, no grunge, no distressed edge, no particles, no blur, no shadows, no glow, no gradients. All outlines and edges crisp and smooth like a flat vector logo. Exact text ŠARE with caron, and AUTO SERVIS. Wide canvas 544:300 ratio with the same modest margins. Important: thick clean white letter strokes, fully black negative spaces.

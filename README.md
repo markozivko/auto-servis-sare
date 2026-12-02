@@ -175,7 +175,7 @@ Primijenjene dizajnerske smjernice: [Anthropic frontend-design](https://github.c
 | `mehanika.jpg`          | Mehaničar u radionici — [izvor](https://www.opel-sare.hr/wp-content/uploads/2018/05/Mehanika1-800x490.jpg).      |
 | `servis-eksterijer.jpg` | Ulaz u servis na Črnomercu 35 — [izvor](https://www.opel-sare.hr/wp-content/uploads/2018/05/Front1-800x490.jpg). |
 
-`opel-astra.webp`, `radionica.jpg` i `logo-original.png` pohranjeni su kao reference za daljnji razvoj; trenutačna stranica ih ne učitava. Fotografije su preuzete s postojećeg weba za prijedlog redizajna i nisu nove snimke servisa. Dostavljeni službeni logotip nalazi se u `assets/logo-sare.jpg` i koristi se u zaglavlju, podnožju i kao ikona kartice na oba jezika. Sačuvani su izvorni izgled, proporcije i bijela pozadina.
+`opel-astra.webp`, `radionica.jpg` i `logo-original.png` pohranjeni su kao reference za daljnji razvoj; trenutačna stranica ih ne učitava. Fotografije su preuzete s postojećeg weba za prijedlog redizajna i nisu nove snimke servisa. Izvorni dostavljeni logotip ostaje u `assets/logo-sare.jpg` i koristi se kao ikona kartice. Zaglavlje i podnožje na oba jezika koriste `assets/logo-sare-dark.png`: varijantu s bijelim slovima i žutim obrisom automobila, pripremljenu ugrađenim alatom imagegen. PNG ima crnu podlogu koja se u prikazu uklapa u tamnu pozadinu pomoću `mix-blend-mode: screen`; sama datoteka nije prozirna. Ne koristiti tu varijantu na svijetloj podlozi. Prompt je spremljen u `assets/logo-sare-dark-prompt.txt`.
 
 ## Provjera nakon izmjena
 
