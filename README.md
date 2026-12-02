@@ -67,7 +67,7 @@ Vrijednosti usluga u atributima `data-service` i `value` ostaju iste na oba jezi
 ## Kako funkcionira obrazac
 
 1. Korisnik otvara obrazac gumbom **„Dogovori servis”**, **„Zatraži procjenu”** ili upitom iz pojedine usluge.
-2. Unosi ime i prezime, e-mail, obavezan broj telefona, uslugu i opis upita. Marka i model vozila nisu obavezni.
+2. Unosi ime i prezime, e-mail, obavezan broj telefona, uslugu i opis upita. Marka i model vozila te broj šasije (VIN) nisu obavezni. Napomena uz VIN objašnjava da pomaže pri identifikaciji vozila i odabiru dijelova; ako je unesen, uključuje se u nacrt e-maila.
 3. Klik na **„Pripremi e-mail”** provjerava obavezna polja i format e-mail adrese te prikazuje nacrt poruke. Upit u tom trenutku još nije poslan.
 4. Korisnik može urediti podatke, kopirati tekst ili odabrati **„Otvori e-mail aplikaciju”**.
 5. Poveznica `mailto:` otvara nacrt za `auto-servis@opel-sare.hr` u aplikaciji koju je korisnik postavio za e-poštu. Korisnik ondje šalje poruku, a termin dogovara izravno sa servisom.

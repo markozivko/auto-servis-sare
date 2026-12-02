@@ -130,6 +130,7 @@
         greeting: "Poštovani,",
         service: "zanima me usluga",
         vehicle: "Vozilo",
+        vin: "Broj šasije (VIN)",
         followUp: "Molim vas da mi se javite radi dogovora i potvrde termina.",
         name: "Ime i prezime",
         email: "E-mail",
@@ -276,6 +277,7 @@
         greeting: "Hello,",
         service: "I would like to enquire about",
         vehicle: "Vehicle",
+        vin: "Vehicle identification number (VIN)",
         followUp: "Please contact me to arrange and confirm an appointment.",
         name: "Full name",
         email: "Email",
@@ -713,6 +715,7 @@
       .selectedOptions[0].textContent.trim()
       .replace(/\s+/g, " ");
     const vehicle = value("vehicle");
+    const vin = value("vin");
     const inquiry = messages.inquiry;
     const serviceConfig = messages.serviceForms[field("service").value];
     const serviceLines = [];
@@ -730,6 +733,7 @@
       "",
       `${inquiry.service}: ${service}.`,
       ...(vehicle ? [`${inquiry.vehicle}: ${vehicle}`] : []),
+      ...(vin ? [`${inquiry.vin}: ${vin}`] : []),
       ...serviceLines,
       "",
       value("message"),

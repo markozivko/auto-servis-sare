@@ -255,6 +255,7 @@
         set("email", "\u00a0test@example.com\u00a0");
         set("phone", "+385 99 123 4567");
         set("vehicle", "Opel Astra");
+        set("vin", "  W0L00000000000000  ");
         set("message", message);
       };
       const edit = () => doc.querySelector("#edit-inquiry").click();
@@ -332,6 +333,7 @@
               body.includes(message) &&
               body.includes("test@example.com") &&
               body.includes("+385 99 123 4567") &&
+              body.includes("VIN): W0L00000000000000") &&
               body === doc.querySelector("#inquiry-preview").value &&
               field("name").value === "Test Korisnik",
             "prevedeni predmet i nacrt, izvorni unos i primatelj: " + service,
@@ -343,9 +345,18 @@
           !form.hidden &&
             result.hidden &&
             field("vehicle").value === "Opel Astra" &&
+            field("vin").value.trim() === "W0L00000000000000" &&
             field("message").value === message,
           "uređivanje nacrta zadržava unesene podatke",
         );
+        for (const vin of ["", "   "]) {
+          set("vin", vin);
+          form.requestSubmit();
+          record(lang, form.hidden && !result.hidden &&
+            !doc.querySelector("#inquiry-preview").value.includes("VIN"),
+            `VIN je neobavezan i izostavljen iz nacrta: ${vin ? "razmaci" : "prazan unos"}`);
+          edit();
+        }
         set("message", "   ");
         form.requestSubmit();
         record(
@@ -605,6 +616,7 @@
           email: "test@example.com",
           phone: "+385 99 123 4567",
           vehicle: "Opel Astra",
+          vin: "W0L00000000000000",
         };
         Object.entries(existing).forEach(([name, value]) => set(name, value));
         const manual =

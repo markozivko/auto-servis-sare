@@ -44,7 +44,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../styles.css" />
-    <script src="../app.js?v=20261202-phone" defer></script>
+    <script src="../app.js?v=20261202-vin" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Skip to content</a>
@@ -1188,6 +1188,20 @@
               placeholder="E.g. Opel Astra, 2018…"
               maxlength="120"
             />
+          </div>
+          <div class="field field-full">
+            <label for="vin">Vehicle identification number (VIN) <span>(optional)</span></label>
+            <input
+              id="vin"
+              name="vin"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="40"
+              aria-describedby="vin-hint"
+            />
+            <p class="field-hint" id="vin-hint">If you have it handy, include your VIN. It helps us identify your vehicle and select the correct parts.</p>
           </div>
           <div class="field field-full">
             <label for="service"

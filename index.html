@@ -44,7 +44,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="app.js?v=20261202-phone" defer></script>
+    <script src="app.js?v=20261202-vin" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
@@ -1191,6 +1191,20 @@
               placeholder="Npr. Opel Astra, 2018…"
               maxlength="120"
             />
+          </div>
+          <div class="field field-full">
+            <label for="vin">Broj šasije (VIN) <span>(neobavezno)</span></label>
+            <input
+              id="vin"
+              name="vin"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="40"
+              aria-describedby="vin-hint"
+            />
+            <p class="field-hint" id="vin-hint">Ako ga imate pri ruci, navedite broj šasije. Pomaže nam pri točnoj identifikaciji vozila i odabiru dijelova.</p>
           </div>
           <div class="field field-full">
             <label for="service">Usluga <span aria-hidden="true">*</span></label
