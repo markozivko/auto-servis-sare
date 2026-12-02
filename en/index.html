@@ -28,7 +28,7 @@
       hreflang="x-default"
       href="https://markozivko.github.io/auto-servis-sare/"
     />
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/logo-sare.jpg" type="image/jpeg" />
     <link
       rel="preload"
       href="../assets/barlow-condensed-bold.ttf"
@@ -121,8 +121,7 @@
     <header class="site-header">
       <div class="container nav-inner">
         <a class="brand" href="#pocetna" aria-label="Auto servis Šare — home">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-          <span class="brand-name">ŠARE<span>car service</span></span>
+          <img class="brand-logo" src="../assets/logo-sare.jpg" width="544" height="300" alt="Auto servis Šare" />
         </a>
         <nav class="language-switch" aria-label="Choose language">
           <a
@@ -732,64 +731,65 @@
         <div class="container pricing-layout">
           <div class="pricing-intro">
             <h2 id="pricing-title">Service prices.</h2>
-            <p>
-              Planning a service? For an estimate, tell us your car’s make and
-              model and what work is needed.
-            </p>
-            <button
-              class="button button-yellow"
-              type="button"
-              data-booking
-              data-service="other"
-            >
-              Request an estimate
-              <svg class="icon" aria-hidden="true">
-                <use href="#i-up-right" />
-              </svg>
-            </button>
-            <p class="pricing-note">
-              The price depends on the vehicle, parts needed and work involved.
-            </p>
+            <p>Explore our general servicing prices. Download the complete price list, including tyre services, as an image.</p>
+            <div class="pricing-actions">
+              <a class="button button-yellow" href="../assets/cjenik-auto-servis-sare.png" download="Cjenik-Auto-servis-Sare.png" aria-describedby="pricing-download-note">
+                Download full price list
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+                </svg>
+              </a>
+              <span class="pricing-download-note" id="pricing-download-note">PNG image · in Croatian · includes tyre services</span>
+              <button class="button button-outline" type="button" data-booking data-service="other">
+                Request an estimate
+                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+              </button>
+            </div>
+            <p class="pricing-note" id="pricing-tax-note">Prices include VAT. Valid from 1 October 2026.</p>
+            <p class="pricing-note">The total price depends on the vehicle, parts needed and work involved.</p>
           </div>
           <div class="pricing-table-wrap">
-            <table class="pricing-table">
-              <caption class="sr-only">
-                Overview of our services. Prices are currently available on
-                request.
-              </caption>
+            <table class="pricing-table" aria-describedby="pricing-tax-note">
+              <caption>General servicing</caption>
               <thead>
                 <tr>
                   <th scope="col">Service</th>
-                  <th scope="col">Price</th>
+                  <th scope="col">Current price</th>
                 </tr>
               </thead>
-              <!-- Replace the text in .price-value with confirmed prices. -->
               <tbody>
                 <tr>
-                  <th scope="row">Routine servicing and repairs</th>
-                  <td class="price-value">Price on request</td>
-                </tr>
-                <tr>
-                  <th scope="row">Vehicle diagnostics</th>
-                  <td class="price-value">Price on request</td>
-                </tr>
-                <tr>
-                  <th scope="row">Vehicle electrics and electronics</th>
-                  <td class="price-value">Price on request</td>
-                </tr>
-                <tr>
-                  <th scope="row">Tyres and tyre services</th>
-                  <td class="price-value">Price on request</td>
-                </tr>
-                <tr>
-                  <th scope="row">Air conditioning service and recharge</th>
-                  <td class="price-value">Price on request</td>
+                  <th scope="row">
+                    Standard mechanical and auto-electrical work
+                    <span class="price-description">Routine servicing, brakes, suspension, bearings, minor mechanical repairs, auto-electrical work and other standard repairs.</span>
+                  </th>
+                  <td class="price-value"><span class="price-amount">55.00 €</span> <span class="price-unit">/ hour</span></td>
                 </tr>
                 <tr>
                   <th scope="row">
-                    Checks and roadworthiness test preparation
+                    Complex work – timing belt, timing chain and clutch kit
+                    <span class="price-description">Replacement of timing belts, timing chains and clutch kits, and other complex mechanical repairs.</span>
                   </th>
-                  <td class="price-value">Price on request</td>
+                  <td class="price-value"><span class="price-amount">60.00 €</span> <span class="price-unit">/ hour</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Specialist engine work
+                    <span class="price-description">Engine disassembly and reassembly, cylinder head work, engine overhauls and other complex engine repairs.</span>
+                  </th>
+                  <td class="price-value"><span class="price-amount">65.00 €</span> <span class="price-unit">/ hour</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Computer diagnostics
+                  </th>
+                  <td class="price-value"><span class="price-amount">55.00 €</span> <span class="price-unit">/ hour</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Vehicle inspection
+                  </th>
+                  <td class="price-value"><span class="price-amount">55.00 €</span></td>
                 </tr>
               </tbody>
             </table>
@@ -940,8 +940,7 @@
                 </svg>
               </summary>
               <p>
-                The price depends on the vehicle, parts needed and work
-                involved. For an estimate, send us your car’s make and model and
+                See our <a href="#cjenik">price list</a> for labour and inspection prices, or download the complete document. The total price depends on the vehicle, parts needed and work involved. For an estimate, send us your car’s make and model and
                 a description of the service you need.
               </p>
             </details>
@@ -1070,8 +1069,9 @@
           class="brand"
           href="#pocetna"
           aria-label="Auto servis Šare — back to top"
-          ><span class="brand-mark" aria-hidden="true"><i></i><i></i></span
-          ><span class="brand-name">ŠARE<span>car service</span></span></a
+          >
+          <img class="brand-logo" src="../assets/logo-sare.jpg" width="544" height="300" alt="Auto servis Šare" />
+        </a
         >
         <p>Tradition, expertise and care for your car.</p>
         <a class="back-top" href="#pocetna"

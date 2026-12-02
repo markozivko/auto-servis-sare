@@ -209,35 +209,13 @@ h3 {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-shrink: 0;
 }
-.brand-mark {
-  display: flex;
-  gap: 5px;
-  transform: skew(-19deg);
-  margin: 0 5px;
-}
-.brand-mark i {
-  width: 8px;
-  height: 37px;
-  background: var(--yellow);
-}
-.brand-name {
-  font-family: var(--display);
-  font-size: 40px;
-  line-height: 0.85;
-  letter-spacing: 0.01em;
-  font-weight: 700;
-}
-.brand-name > span {
+.brand-logo {
   display: block;
-  font-family: var(--font);
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: 0.19em;
-  margin-top: 7px;
-  font-weight: 500;
+  width: 136px;
+  height: auto;
+  border-radius: 3px;
 }
 .main-nav {
   display: flex;
@@ -1204,8 +1182,22 @@ details[open] > summary > .expand-icon {
   color: #c4c7bf;
   font-size: 15px;
 }
-.pricing-intro > .button {
+.pricing-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   margin-top: 28px;
+}
+.pricing-actions .button {
+  max-width: 100%;
+}
+.pricing-download-note {
+  color: #b0b6a8;
+  font-size: 12px;
+}
+.pricing-actions .button-outline {
+  margin-top: 10px;
 }
 .pricing-intro > .pricing-note {
   margin-top: 22px;
@@ -1221,6 +1213,27 @@ details[open] > summary > .expand-icon {
   border-collapse: collapse;
   text-align: left;
   font-size: 15px;
+}
+.pricing-table caption {
+  padding-bottom: 24px;
+  color: var(--yellow);
+  text-align: left;
+  font-size: 21px;
+  font-weight: 700;
+}
+.price-description {
+  display: block;
+  margin-top: 8px;
+  color: #c4c7bf;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.price-amount {
+  white-space: nowrap;
+}
+.price-unit {
+  display: inline-block;
 }
 .pricing-table th,
 .pricing-table td {
@@ -1555,8 +1568,8 @@ details[open] > summary > .expand-icon {
   padding-bottom: 33px;
   border-bottom: 1px solid #ffffff20;
 }
-.footer-top .brand {
-  color: var(--white);
+.footer-top .brand-logo {
+  width: 170px;
 }
 .footer-top > p {
   font-size: 11px;
@@ -1892,6 +1905,9 @@ textarea:hover {
 }
 /* Responsive: tablet and mobile navigation */
 @media (max-width: 999px) {
+  .site-header .brand-logo {
+    width: 116px;
+  }
   .car-explorer-grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
   }
@@ -2213,18 +2229,8 @@ textarea:hover {
     height: 72px;
     gap: 8px;
   }
-  .brand-name {
-    font-size: 35px;
-  }
-  .brand-mark i {
-    height: 32px;
-    width: 7px;
-  }
-  .brand {
-    gap: 9px;
-  }
-  .brand-name > span {
-    font-size: 8px;
+  .site-header .brand-logo {
+    width: 110px;
   }
   .main-nav {
     top: 72px;

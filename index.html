@@ -28,7 +28,7 @@
       hreflang="x-default"
       href="https://markozivko.github.io/auto-servis-sare/"
     />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/logo-sare.jpg" type="image/jpeg" />
     <link
       rel="preload"
       href="assets/barlow-condensed-bold.ttf"
@@ -125,8 +125,7 @@
           href="#pocetna"
           aria-label="Auto servis Šare — početna"
         >
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-          <span class="brand-name">ŠARE<span>auto servis</span></span>
+          <img class="brand-logo" src="assets/logo-sare.jpg" width="544" height="300" alt="Auto servis Šare" />
         </a>
         <nav class="language-switch" aria-label="Odabir jezika">
           <a
@@ -740,61 +739,65 @@
         <div class="container pricing-layout">
           <div class="pricing-intro">
             <h2 id="pricing-title">Cjenik usluga.</h2>
-            <p>
-              Planirate servis? Za procjenu cijene javite nam marku i model
-              automobila te što je potrebno napraviti.
-            </p>
-            <button
-              class="button button-yellow"
-              type="button"
-              data-booking
-              data-service="other"
-            >
-              Zatraži procjenu
-              <svg class="icon" aria-hidden="true">
-                <use href="#i-up-right" />
-              </svg>
-            </button>
-            <p class="pricing-note">
-              Cijena ovisi o vozilu, potrebnim dijelovima i opsegu radova.
-            </p>
+            <p>Pogledajte cijene općih servisnih usluga. Cijeli cjenik, uključujući vulkanizaciju, možete preuzeti kao sliku.</p>
+            <div class="pricing-actions">
+              <a class="button button-yellow" href="assets/cjenik-auto-servis-sare.png" download="Cjenik-Auto-servis-Sare.png" aria-describedby="pricing-download-note">
+                Preuzmi cijeli cjenik
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+                </svg>
+              </a>
+              <span class="pricing-download-note" id="pricing-download-note">PNG slika · uključuje vulkanizaciju</span>
+              <button class="button button-outline" type="button" data-booking data-service="other">
+                Zatraži procjenu
+                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+              </button>
+            </div>
+            <p class="pricing-note" id="pricing-tax-note">Cijene uključuju PDV. Cjenik se primjenjuje od 1. 10. 2026.</p>
+            <p class="pricing-note">Ukupna cijena ovisi o vozilu, potrebnim dijelovima i opsegu radova.</p>
           </div>
           <div class="pricing-table-wrap">
-            <table class="pricing-table">
-              <caption class="sr-only">
-                Pregled servisnih usluga. Cijene su trenutačno dostupne na upit.
-              </caption>
+            <table class="pricing-table" aria-describedby="pricing-tax-note">
+              <caption>Opće servisne usluge</caption>
               <thead>
                 <tr>
                   <th scope="col">Usluga</th>
-                  <th scope="col">Cijena</th>
+                  <th scope="col">Aktualna cijena</th>
                 </tr>
               </thead>
-              <!-- Oznake u .price-value zamijeniti potvrđenim cijenama. -->
               <tbody>
                 <tr>
-                  <th scope="row">Redovni servis i mehanika</th>
-                  <td class="price-value">Cijena na upit</td>
+                  <th scope="row">
+                    Automehaničarski i autoelektričarski radovi – osnovni
+                    <span class="price-description">Redovni servisi, kočnice, ovjes, ležajevi, manji mehaničarski zahvati, autoelektričarski radovi i ostali standardni radovi.</span>
+                  </th>
+                  <td class="price-value"><span class="price-amount">55,00 €</span> <span class="price-unit">/ sat</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Dijagnostika vozila</th>
-                  <td class="price-value">Cijena na upit</td>
+                  <th scope="row">
+                    Složeni radovi – zupčasti remen, razvodni lanac i set kvačila
+                    <span class="price-description">Zamjena zupčastog remena, razvodnog lanca, seta kvačila i ostali složeniji mehaničarski zahvati.</span>
+                  </th>
+                  <td class="price-value"><span class="price-amount">60,00 €</span> <span class="price-unit">/ sat</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Autoelektrika i elektronika</th>
-                  <td class="price-value">Cijena na upit</td>
+                  <th scope="row">
+                    Specijalistički radovi – motor
+                    <span class="price-description">Rastavljanje i sastavljanje motora, radovi na glavi motora, generalni popravci te ostali složeni zahvati na motoru.</span>
+                  </th>
+                  <td class="price-value"><span class="price-amount">65,00 €</span> <span class="price-unit">/ sat</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Gume i vulkanizacija</th>
-                  <td class="price-value">Cijena na upit</td>
+                  <th scope="row">
+                    Kompjuterska dijagnostika
+                  </th>
+                  <td class="price-value"><span class="price-amount">55,00 €</span> <span class="price-unit">/ sat</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Servis i punjenje klime</th>
-                  <td class="price-value">Cijena na upit</td>
-                </tr>
-                <tr>
-                  <th scope="row">Pregled i priprema za tehnički</th>
-                  <td class="price-value">Cijena na upit</td>
+                  <th scope="row">
+                    Pregled vozila
+                  </th>
+                  <td class="price-value"><span class="price-amount">55,00 €</span></td>
                 </tr>
               </tbody>
             </table>
@@ -943,7 +946,7 @@
                 </svg>
               </summary>
               <p>
-                Cijena ovisi o vozilu, potrebnim dijelovima i opsegu zahvata. Za
+                Cijene rada i pregleda pronađite u <a href="#cjenik">cjeniku</a>, gdje možete preuzeti i cijeli dokument. Ukupna cijena ovisi o vozilu, potrebnim dijelovima i opsegu zahvata. Za
                 procjenu nam pošaljite marku i model vozila te opis potrebne
                 usluge.
               </p>
@@ -1068,8 +1071,9 @@
     <footer class="site-footer">
       <div class="container footer-top">
         <a class="brand" href="#pocetna" aria-label="Auto servis Šare — na vrh"
-          ><span class="brand-mark" aria-hidden="true"><i></i><i></i></span
-          ><span class="brand-name">ŠARE<span>auto servis</span></span></a
+          >
+          <img class="brand-logo" src="assets/logo-sare.jpg" width="544" height="300" alt="Auto servis Šare" />
+        </a
         >
         <p>Tradicija, znanje i briga za vaš automobil.</p>
         <a class="back-top" href="#pocetna"

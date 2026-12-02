@@ -6,7 +6,7 @@ Moderna, responzivna web-stranica za Auto servis Šare na zagrebačkom Črnomerc
 
 ## Trenutačno stanje
 
-Stranica je dostupna na hrvatskom i engleskom jeziku, uz izbor **HR | EN** u zaglavlju. Cjenik zasad prikazuje **„Cijena na upit”** / **„Price on request”**, a obrazac priprema e-mail koji korisnik pregledava i sam šalje iz svoje e-mail aplikacije. Automatsko slanje upita i rezervacija termina nisu implementirani.
+Stranica je dostupna na hrvatskom i engleskom jeziku, uz izbor **HR | EN** u zaglavlju. Cjenik prikazuje aktualne cijene pet općih servisnih usluga i omogućuje preuzimanje cijelog cjenika kao PNG slike, a obrazac priprema e-mail koji korisnik pregledava i sam šalje iz svoje e-mail aplikacije. Automatsko slanje upita i rezervacija termina nisu implementirani.
 
 Stranica sadrži:
 
@@ -14,7 +14,7 @@ Stranica sadrži:
 - Pregled šest kategorija usluga s proširivim opisima.
 - Interaktivni automobil s četiri dijela i povezanim upitima za servis.
 - Interaktivni vodič „Što treba vašem autu?” koji priprema opis upita.
-- Cjenik pripremljen za naknadni unos iznosa.
+- Cjenik općih servisnih usluga s cijenama i preuzimanjem cijelog dokumenta, uključujući vulkanizaciju.
 - Predstavljanje servisa i korake za dogovor dolaska.
 - Česta pitanja, kontaktne podatke i radno vrijeme.
 - Ugrađenu Google kartu i poveznicu za upute za dolazak.
@@ -135,17 +135,11 @@ Naslovi kartica, uvod i gumbi prevode se u `index.html` i `en/index.html`. Dodat
 
 ### Cjenik
 
-Odjeljak `#cjenik` u `index.html` i `en/index.html` nalazi se između pregleda usluga i predstavljanja servisa. Sadrži šest kategorija s oznakom **„Cijena na upit”** / **„Price on request”**. Gumb **„Zatraži procjenu”** / **„Request an estimate”** otvara obrazac s odabranom opcijom za ostale usluge.
+Odjeljak `#cjenik` u `index.html` i `en/index.html` prikazuje svih pet stavki iz odjeljka „Opće servisne usluge” dostavljenog cjenika: osnovne radove (55 €/sat), složene radove (60 €/sat), specijalističke radove na motoru (65 €/sat), kompjutersku dijagnostiku (55 €/sat) i pregled vozila (55 €). Uz prve tri stavke prikazan je puni opis radova. Cijene uključuju PDV, a cjenik se primjenjuje od 1. 10. 2026.
 
-Kada konačni cjenik bude spreman:
+Gumb **„Preuzmi cijeli cjenik”** / **„Download full price list”** koristi običnu poveznicu s atributom `download` na `assets/cjenik-auto-servis-sare.png`. Slika je izvorni dostavljeni dokument, uključuje vulkanizaciju i oba stupca cijena te je na hrvatskom i u engleskoj verziji weba. Preuzimanje radi bez JavaScripta. Gumb za procjenu i dalje otvara obrazac za ostale usluge.
 
-1. U odjeljku `#cjenik` pronađite ćelije s klasom `price-value`.
-2. Zamijenite tekst „Cijena na upit” potvrđenim iznosima i načinom obračuna.
-3. Prema potrebi prilagodite nazive i broj redaka te napomenu ispod gumba.
-4. Uskladite povezani odgovor „Koliko će koštati servis?” u čestim pitanjima.
-5. Iste iznose i odgovarajuće prijevode unesite u obje HTML datoteke.
-
-Iznosi, obračunske jedinice i porezne napomene zasad nisu zadani.
+Pri promjeni cijena zamijenite PNG dokument, uskladite iznose u ćelijama `price-value`, opise, jedinice, datum primjene i poreznu napomenu u obje HTML datoteke. Tablica koristi stupac „Aktualna cijena” izvornog dokumenta.
 
 ### Kontaktni podaci
 
@@ -176,7 +170,7 @@ Primijenjene dizajnerske smjernice: [Anthropic frontend-design](https://github.c
 | `mehanika.jpg`          | Mehaničar u radionici — [izvor](https://www.opel-sare.hr/wp-content/uploads/2018/05/Mehanika1-800x490.jpg).      |
 | `servis-eksterijer.jpg` | Ulaz u servis na Črnomercu 35 — [izvor](https://www.opel-sare.hr/wp-content/uploads/2018/05/Front1-800x490.jpg). |
 
-`opel-astra.webp`, `radionica.jpg` i `logo-original.png` pohranjeni su kao reference za daljnji razvoj; trenutačna stranica ih ne učitava. Fotografije su preuzete s postojećeg weba za prijedlog redizajna i nisu nove snimke servisa. Tipografski znak ŠARE dizajnerski je prijedlog.
+`opel-astra.webp`, `radionica.jpg` i `logo-original.png` pohranjeni su kao reference za daljnji razvoj; trenutačna stranica ih ne učitava. Fotografije su preuzete s postojećeg weba za prijedlog redizajna i nisu nove snimke servisa. Dostavljeni službeni logotip nalazi se u `assets/logo-sare.jpg` i koristi se u zaglavlju, podnožju i kao ikona kartice na oba jezika. Sačuvani su izvorni izgled, proporcije i bijela pozadina.
 
 ## Provjera nakon izmjena
 
@@ -226,7 +220,7 @@ Samo slanje koda na GitHub ne postavlja hosting. Hosting i domenu treba konfigur
 Prije javne objave ostaje potvrditi:
 
 - Poslovne i kontaktne podatke, radno vrijeme i aktualne usluge.
-- Konačni cjenik i načine plaćanja; stare cijene i akcije nisu prenesene.
+- Aktualnost dostavljenog cjenika i načine plaćanja.
 - Prava korištenja fotografija i oznaka.
 - Željeni način zaprimanja upita i konačni tekst obavijesti o privatnosti.
 - Prikaz na stvarnom telefonu te otvaranje pripremljenog upita u e-mail aplikaciji.
