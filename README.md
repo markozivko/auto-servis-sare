@@ -140,7 +140,7 @@ Odjeljak `#cjenik` u `index.html` i `en/index.html` prikazuje svih pet stavki iz
 
 Gumb **„Preuzmi cijeli cjenik”** / **„Download full price list”** koristi običnu poveznicu s atributom `download` na `assets/cjenik-auto-servis-sare.png`. Slika je izvorni dostavljeni dokument, uključuje vulkanizaciju i oba stupca cijena te je na hrvatskom i u engleskoj verziji weba. Preuzimanje radi bez JavaScripta. Gumb za procjenu i dalje otvara obrazac za ostale usluge.
 
-Pri promjeni cijena zamijenite PNG dokument, uskladite iznose u ćelijama `price-value`, opise, jedinice, datum primjene i poreznu napomenu u obje HTML datoteke. Tablica koristi stupac „Aktualna cijena” izvornog dokumenta.
+Pri promjeni cijena zamijenite PNG dokument, uskladite iznose u ćelijama `price-value`, opise, jedinice, datum primjene i poreznu napomenu u obje HTML datoteke. Tablica prikazuje „Aktualnu cijenu” i „Baznu cijenu” od 10. 9. 2026. iz izvornog dokumenta. Za svih pet općih usluga iznosi su jednaki u oba stupca. Na mobitelu se par cijena prikazuje ispod naziva i opisa usluge.
 
 ### Kontaktni podaci
 
