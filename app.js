@@ -8,6 +8,7 @@
       required: {
         name: "Unesite svoje ime i prezime.",
         email: "Unesite svoju e-mail adresu.",
+        phone: "Unesite svoj broj telefona.",
         service: "Odaberite uslugu.",
         message: "Ukratko opišite što je potrebno vašem vozilu.",
       },
@@ -143,6 +144,7 @@
       required: {
         name: "Enter your full name.",
         email: "Enter your email address.",
+        phone: "Enter your phone number.",
         service: "Select a service.",
         message: "Briefly describe what your vehicle needs.",
       },

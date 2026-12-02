@@ -163,7 +163,8 @@
           preview.onload = null;
           resolve();
         };
-        preview.src = pages[lang];
+        // Always validate the current HTML, not a cached preview from an earlier edit.
+        preview.src = pages[lang] + "?qa=" + Date.now();
       });
       const doc = preview.contentDocument;
       if (!doc.querySelector("#booking-form")) {
@@ -262,7 +263,7 @@
         form.reset();
         [...form.elements].forEach((el) => el.setCustomValidity?.(""));
         form.requestSubmit();
-        for (const name of ["name", "email", "service", "message"]) {
+        for (const name of ["name", "email", "phone", "service", "message"]) {
           record(
             lang,
             !field(name).validity.valid &&
@@ -272,6 +273,17 @@
         }
         fill();
         set("service", "mechanics");
+        for (const phone of ["", "   "]) {
+          set("phone", phone);
+          form.requestSubmit();
+          record(lang, !form.hidden && result.hidden &&
+            !field("phone").validity.valid &&
+            requiredLanguage.test(field("phone").validationMessage),
+            `telefon je obavezan: ${phone ? "samo razmaci" : "prazan unos"}`);
+        }
+        set("phone", "+385 99 123 4567");
+        record(lang, field("phone").validity.valid,
+          "unos telefona uklanja pogrešku obaveznog polja");
         set("email", "nije-adresa");
         form.requestSubmit();
         record(
@@ -380,6 +392,7 @@
         [...form.elements].forEach((el) => el.setCustomValidity?.(""));
         field("name").value = "Test Korisnik";
         field("email").value = "test@example.com";
+        field("phone").value = "+385 99 123 4567";
         field("vehicle").value = "Test vozilo";
         field("message").value = userMessage;
         for (const [part, service, heading, detail] of cases) {
