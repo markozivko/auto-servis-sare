@@ -18,6 +18,7 @@ Stranica sadrži:
 - Predstavljanje servisa i korake za dogovor dolaska.
 - Česta pitanja, kontaktne podatke i radno vrijeme.
 - Ugrađenu Google kartu i poveznicu za upute za dolazak.
+- Načine plaćanja ispod karte: gotovina, kartice, virman, rate i jednokratno plaćanje.
 - Obrazac za pripremu upita i obavijest o privatnosti.
 - Mobilni izbornik i prikaz prilagođen mobitelima, tabletima i računalima.
 
@@ -57,7 +58,7 @@ Zatim pokrenite lokalni poslužitelj prethodnom naredbom. Nisu potrebni `npm ins
 
 ## Jezici i prijevodi
 
-Hrvatski je zadani jezik na osnovnoj adresi, a engleski se otvara na putanji `en/`. Izbor **HR | EN** koristi obične poveznice, pa radi i bez JavaScripta. Nema automatskog prepoznavanja jezika preglednika, preusmjeravanja ni spremanja jezika u `localStorage`. Kada je otvorena poveznica na sekciju, JavaScript prenosi njezin hash pri promjeni jezika.
+Hrvatski je zadani jezik na osnovnoj adresi, a engleski se otvara na putanji `en/`. Izbor **HR | EN** koristi relativne poveznice na konkretne `index.html` datoteke, pa radi i bez JavaScripta te pri izravnom otvaranju lokalne datoteke (`file://`) u Braveu i drugim preglednicima. Poveznice na mapu poput `en/` u tom slučaju mogu prikazati popis datoteka umjesto stranice. Nema automatskog prepoznavanja jezika preglednika, preusmjeravanja ni spremanja jezika u `localStorage`. Kada je otvorena poveznica na sekciju, JavaScript prenosi njezin hash pri promjeni jezika.
 
 Vidljivi sadržaj nalazi se u dvije HTML datoteke koje treba održavati zajedno. Fotografije, fontovi, `styles.css` i `app.js` zajednički su. Dinamične poruke, uključujući poruke validacije, stanje mobilnog izbornika, potvrdu kopiranja te predložak i predmet e-maila, nalaze se u HR/EN rječniku u `app.js`; jezik se bira prema atributu `lang` dokumenta.
 
@@ -154,6 +155,10 @@ Kontakt sadrži Google Maps `iframe` za **Auto servis Šare, Črnomerec 35, Zagr
 - Pri promjeni lokacije u obje HTML datoteke ažurirajte ugrađenu kartu, poveznicu na profil i poveznicu „Upute za dolazak” / „Get directions”.
 
 Google karta zahtijeva internetsku vezu i povezuje preglednik s Googleom. Fotografije i fontovi učitavaju se lokalno iz projekta. Stranica nema vlastitu analitiku ni marketinške skripte; Google integracija opisana je u obavijesti o privatnosti.
+
+### Načini plaćanja
+
+Odjeljak `#placanje` nalazi se neposredno ispod Google karte, prije podnožja. Na oba jezika prikazuje podatke s dostavljene slike: gotovinu, kreditne kartice i virman; Visa (Amex) na 2–12 rata te PBZ i ZABA na rate; jednokratno plaćanje karticama Diners, Visa, Master i Maestro. Sadržaj je uvijek vidljiv, u tri stupca na većim ekranima i jednom na mobitelu. Promjene uvjeta plaćanja uskladite u obje HTML datoteke.
 
 ## Dizajn i resursi
 

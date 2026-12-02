@@ -1554,6 +1554,34 @@ details[open] > summary > .expand-icon {
   height: 420px;
   border: 0;
 }
+.payment-options {
+  margin-top: 44px;
+}
+.payment-options > h3 {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #17191824;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+.payment-method h4 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.payment-method ul {
+  padding-left: 19px;
+  color: #4a4116;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.payment-method li + li {
+  margin-top: 8px;
+}
 /* Footer and mobile actions */
 .site-footer {
   background: var(--ink);
@@ -2680,6 +2708,17 @@ textarea:hover {
   }
   .map-frame {
     height: 340px;
+  }
+  .payment-options {
+    margin-top: 32px;
+  }
+  .payment-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .payment-method + .payment-method {
+    padding-top: 24px;
+    border-top: 1px solid #17191824;
   }
   .site-footer {
     padding: 35px 0 20px;
